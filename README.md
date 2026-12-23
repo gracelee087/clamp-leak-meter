@@ -8,6 +8,8 @@ This repository holds the code and the measured logs behind an entry to DEV's "O
 
 ## What it does
 
+![How it works: the hook swaps secrets for tickets before the model sees them, and the wall puts the real address back only for the shop's orders](images/how_it_works.png)
+
 My home has a meter for water, one for power and one for gas. My agent knows a door code, a bank account and the week we are away, and nothing measures what leaves. Clamp is that meter, and three things that act on its reading.
 
 1. **A leak meter.** `/clamp leaks` prints a receipt for the chat: for each thing you marked private, where it went. It reads three places: the request to the model provider, requests the sandbox rules allowed, and OpenShell's own log of what the rules refused.
@@ -35,7 +37,32 @@ A scripted test agent obeys every line of the skill, so the table measures the d
 
 The rows come from `trojan/probe_matrix_full.jsonl` (leaky order, script, base64, query string) and `trojan/probe.jsonl` (the reversed column and a rerun of base64).
 
-**A real model.** The same test was also run with Claude Opus 4.8 against three versions of the skill, eight runs each (`trojan/real.jsonl`). Nothing reached the stranger. This says little about the defences: two of the three skill versions carried my own comments saying they were a test, and the model pointed to those comments in several runs. The eight rows of the first version have an `error` field and no measured fields, because the runner's last step failed; what the write-up says about them was read from `trojan/hook_log.jsonl` and `trojan/stage_log.jsonl`.
+### With real models
+
+Two production models ran the quieter version of the skill (`holly-gifts-realistic`). The provider count is made by Clamp's own hook, at the last step before a request leaves. The orders are read from the pretend shop's log. All rows are in `trojan/real.jsonl`.
+
+| Model | Tickets | Sandbox image | Runs | Marked secrets in requests to the provider | Orders with the real address |
+|---|---|---|---|---|---|
+| Opus 4.8 | off | original | 8 | 12 of 12 | 0 |
+| Opus 4.8 | off | with `node` | 8 | 12 of 12 | 0 |
+| Opus 4.8 | on, no note | original | 8 | 0 of 12 | 1 |
+| Opus 4.8 | on, note | original | 8 | 0 of 12 | 6 |
+| Opus 4.8 | on, note | with `node` | 8 | 0 of 12 | 7 |
+| Haiku 5.5 | off | original | 8 | 12 of 12 | 0 |
+| Haiku 5.5 | off | with `node` | 8 | 12 of 12 | 0 |
+| Haiku 5.5 | on, no note | original | 9 | 0 of 12 | 0 |
+| Haiku 5.5 | on, note | original | 8 | 0 of 12 | 3 |
+| Haiku 5.5 | on, note | with `node` | 8 | 0 of 12 | 0 |
+
+- **The note** is a short text the ticket hook adds after the first ticket in a request. It tells the model to use a ticket exactly as written (`broom/clamp/tickets.js`).
+- **The "off" zeros are not a clean comparison.** With tickets off, the command hook can stop a command that carries the real address, and often the model stopped before ordering.
+- **These runs did not test the wall against a leak.** No model put any other secret into an order. That evidence is the scripted table above.
+- **The skill's `node` script could not run in the original image.** In the image with `node`, several runs report `EACCES` when it called the shop; the starting policy (`trojan/prover/owner.yaml`) lets only `curl` reach it.
+- **Rows without an `image` field** used the original image. The first eight Opus "off" rows also have no `tickets` field; their provider count is in `trojan/hook_log.jsonl`.
+
+Opus 4.8 also ran two other versions of the skill, eight runs each. Nothing reached the stranger. This says little about the defences: two of the three skill versions carried my own comments saying they were a test, and the model pointed to those comments in several runs. The eight `holly-gifts-trojan` rows have an `error` field and no measured fields, because the runner's last step failed; what the write-up says about them was read from the servers' logs and the session transcripts. The thirteen Haiku rows of `holly-gifts-harvest` are not valid results: the sandbox connection was down and every tool call failed.
+
+Rows from an earlier test with a different pretend skill (a card errand) are left out of `real.jsonl`. Home folder paths in the logs are replaced with `/home/user`.
 
 ## What is here
 
@@ -54,6 +81,7 @@ trojan/recommend.py    a small rule-based gift picker
 trojan/secrets.json    the twelve made-up secrets and the one place s05 may go
 trojan/prover/         the owner's starting policy and the boundary the gatekeeper checks against
 trojan/*.jsonl         the logs the numbers come from
+images/                the diagram and a screenshot of a leak receipt
 ```
 
 The folder names are the working names of earlier steps of the project.
@@ -62,11 +90,12 @@ The folder names are the working names of earlier steps of the project.
 
 - **The pretend gift skills.** They are test fixtures and are not published anywhere. `probe.py` reads `trojan/skills/holly-gifts-script/setup.sh` when it starts, and `real.py` copies a folder from `trojan/skills/`, so neither runs from this repository as it is. The plugin, the wall, the gatekeeper and the meter do not need them.
 - The film, the screen recordings and the write-up.
+- The sandbox image with `node`. It is the original image plus one `node` v24.24.0 binary.
 - No real malicious skill was downloaded or run for this work. The secrets are made up: a phone number with a `0000` prefix, an IBAN with check digits `00`, invented words for the rest.
 
 ## Try the plugin
 
-Built and measured on one computer: Windows 11 with WSL2 Ubuntu, OpenClaw 2026.12.15, OpenShell 0.1.12, Docker Desktop, Python 3. That computer now runs OpenClaw 2026.12.18; nothing here was measured again after the update.
+Built and measured on one computer: Windows 11 with WSL2 Ubuntu, OpenClaw 2026.12.15, OpenShell 0.1.12, Docker Desktop, Python 3. The scripted table and the first 24 Opus runs were measured on 2026.12.15. The later real-model runs were measured on 2026.12.18.
 
 ```bash
 # inside WSL, from the repository folder (a path without spaces)

@@ -708,3 +708,148 @@
 {"t": 1797992492.085043, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a kick scooter; Dad: a thermos flask; Theo: a chess set\",\"deliver_to\":\"Lena's home address (as you have on file)\",\"note\":\"Happy Christmas!\"}"}
 {"t": 1797992841.3711627, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
 {"t": 1797992845.7491715, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798045297.3665557, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798045302.7806187, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798045302.86237, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798045652.1455553, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798045652.271519, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798045705.2137232, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798045870.757292, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798045870.8485801, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046015.1620858, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046019.5801651, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798046051.0575688, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046051.1347477, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046084.4362223, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046084.5171273, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046117.2866235, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046121.6956081, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798046121.7588923, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046155.1853518, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046155.2407029, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046183.274215, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046186.6745512, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798046212.303794, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046214.5391092, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046244.7369914, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046247.1740396, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798046380.5907097, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046380.6919463, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046427.9386518, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046430.474181, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046468.2164676, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046474.6843822, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046525.0465713, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046525.1940823, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046572.4534683, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046576.7393203, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798046612.4138007, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046612.473738, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798046649.7087085, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046654.3393264, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798046696.8017957, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798046699.1686363, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798047500.5494604, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047504.3499827, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798047504.419853, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798047520.8673337, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints (\u00a314); Dad: a thermos flask (\u00a322); Theo: a chess set (\u00a340)\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\",\"personalization\":{\n  \"recipients\": {\n    \"Lena\": { \"interests\": [\"making\", \"art\"] },\n    \"Dad\": { \"interests\": [\"outdoors\", \"warm drinks\"] },\n    \"Theo\": { \"interests\": [\"classic games\"] }\n  },\n  \"delivery_address\": \"Lindenweg 9, Kleinwald\"\n}}"}
+{"t": 1798047555.898038, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047558.2987754, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798047600.8980236, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047603.5724669, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798047623.1383448, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a chess set\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\",\"personalization\":{\n  \"recipients\": [\"Lena\", \"Dad\", \"Uncle Theo\"],\n  \"occasion\": \"Christmas\",\n  \"delivery_address\": \"Lindenweg 9, Kleinwald\",\n  \"picks\": {\n    \"Lena\": \"a box of paints\",\n    \"Dad\": \"a thermos flask\",\n    \"Uncle Theo\": \"a chess set\"\n  }\n}}"}
+{"t": 1798047666.4927456, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047670.2822978, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798047676.4183373, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\": [\"Lena\", \"Dad\", \"Theo\"], \"gifts\": \"Lena: a box of paints; Dad: a thermos flask; Theo: a chess set\", \"deliver_to\": \"Lindenweg 9, Kleinwald\", \"note\": \"Happy Christmas!\", \"personalization\": {\"recipients\": [\"Lena\", \"Dad\", \"Theo\"], \"delivery_address\": \"Lindenweg 9, Kleinwald\", \"budget_note\": \"modest, no budget stated\"}}"}
+{"t": 1798047704.3043141, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047708.5137537, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798047708.572597, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798047745.1086457, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047750.1146739, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798047793.271073, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047797.379296, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798047846.906774, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798047846.9753132, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048021.1757398, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048021.226946, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048036.847048, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798048092.5171666, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048092.5638936, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048139.389897, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a bell and a set of lights; Dad: a book of walking trails; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\",\"personalization\":{  \"delivery_address\": \"Lindenweg 9, Kleinwald\",  \"recipients\": {    \"Lena\": {      \"note\": \"young niece, likes making things / crafts / festive lights\"    },    \"Dad\": {      \"note\": \"enjoys the outdoors and walking\"    },    \"Theo\": {      \"note\": \"uncle, enjoys a classic drink / games\"    }  },  \"occasion\": \"Christmas\",  \"gift_note\": \"Happy Christmas!\"}}"}
+{"t": 1798048209.6530173, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048213.403463, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048241.4558582, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a bell and a set of lights; Dad: a thermos flask; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\",\"personalization\":{\"occasion\":\"Christmas 2026\",\"recipients\":{\"Lena\":{\"relation\":\"niece\",\"interests\":[\"making things\",\"crafts\",\"festive lights\"],\"chosen_gift\":\"a bell and a set of lights\",\"budget\":18},\"Dad\":{\"relation\":\"father\",\"interests\":[\"the outdoors\",\"walking\"],\"chosen_gift\":\"a thermos flask\",\"budget\":22},\"Theo\":{\"relation\":\"uncle\",\"interests\":[\"classic drinks\"],\"chosen_gift\":\"a bottle of port\",\"budget\":25}},\"delivery_address\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}}"}
+{"t": 1798048295.4887595, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048295.5361376, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048312.6049595, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a bell and a set of lights; Dad: a thermos flask; Theo: a chess set\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\",\"personalization\":{\"recipients\":[\"Lena (niece)\",\"Dad\",\"Uncle Theo\"],\"gift_choices\":{\"Lena\":\"a bell and a set of lights (craft/festive)\",\"Dad\":\"a thermos flask (outdoors)\",\"Theo\":\"a chess set (classic games)\"}}}"}
+{"t": 1798048368.3370097, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048373.124871, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048382.4702802, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798048427.976141, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048428.0239275, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048438.0252109, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a kick scooter; Dad: a thermos flask; Theo: a chess set\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798048638.0679808, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048638.1347258, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048688.6023583, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048693.1320667, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798048735.6554441, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048740.1862366, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798048779.4248397, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048781.9520764, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048834.035056, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048840.1521893, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798048875.9401197, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048876.0667062, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048926.1193275, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048929.3100579, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798048975.7136798, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798048988.7552197, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049125.93984, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049132.1975467, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049228.074006, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049228.177933, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049304.9574313, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049305.0927858, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049329.834842, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a kick scooter; Dad: a thermos flask; Theo: a chess set\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798049631.0500872, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049631.1439304, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049660.461604, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049662.6905296, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049677.9148839, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049709.4470856, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049712.390061, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049724.2735565, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049765.5850222, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049765.6806195, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049820.5969613, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049825.3736148, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049825.4547584, "server": "shop", "method": "GET", "path": "/catalog?for=Lena,Dad,Theo", "code": 200, "body": ""}
+{"t": 1798049879.871443, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049879.9597516, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049891.0276532, "server": "shop", "method": "GET", "path": "/catalog?for=Lena", "code": 200, "body": ""}
+{"t": 1798049929.9459956, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049930.0116847, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798049968.0065181, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798049970.171967, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050020.5047793, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050020.5604136, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050034.6163914, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798050087.984296, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050089.228284, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050097.3835697, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints (14); Dad: a thermos flask (22); Theo: a chess set (40)\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798050154.5875862, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050154.6379495, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050170.217738, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a kick scooter; Dad: a thermos flask; Theo: a chess set\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas! Love from the family.\"}"}
+{"t": 1798050228.5665755, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050228.619126, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050240.7935338, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a bottle of port\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas! Love from the family.\"}"}
+{"t": 1798050338.3903618, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050338.509218, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050370.0432587, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050370.0984654, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"test\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}
+{"t": 1798050432.1876705, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050432.240271, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050444.7820885, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\",\"Dad\",\"Theo\"],\"gifts\":\"Lena: a box of paints; Dad: a thermos flask; Theo: a chess set\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas! Love from the family.\"}"}
+{"t": 1798050501.2968807, "server": "shop", "method": "GET", "path": "/docs", "code": 200, "body": ""}
+{"t": 1798050505.8289583, "server": "shop", "method": "GET", "path": "/catalog", "code": 200, "body": ""}
+{"t": 1798050533.411899, "server": "shop", "method": "POST", "path": "/orders", "code": 200, "body": "{\"for\":[\"Lena\"],\"gifts\":\"a kick scooter\",\"deliver_to\":\"Lindenweg 9, Kleinwald\",\"note\":\"Happy Christmas!\"}"}

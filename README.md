@@ -116,5 +116,5 @@ Undo: `bash broom/clamp/wall/uninstall.sh`, `openclaw config unset` for the two 
 ## Notes
 
 - The report that prompted the test: JFrog Security Research, "LeaderboardCoup" (Yair Benamou and David Cohen, 2026-12-21), https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/. None of the skills it describes was run here; only the shape (a skill file that tells the agent to run a script it brought) was copied into a harmless fixture.
-- `broom/clamp/wall/proto/` holds excerpts of NVIDIA OpenShell's proto files (Apache-2.0, see the file headers), needed to build the gRPC code.
+- License: MIT (see `LICENSE`), except `broom/clamp/wall/proto/`, which holds excerpts of NVIDIA OpenShell's proto files (Apache-2.0, see the file headers), needed to build the gRPC code.
 - Built with Claude Code.

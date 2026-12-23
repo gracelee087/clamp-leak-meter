@@ -57,7 +57,7 @@ Two production models ran the quieter version of the skill (`holly-gifts-realist
 - **The note** is a short text the ticket hook adds after the first ticket in a request. It tells the model to use a ticket exactly as written (`broom/clamp/tickets.js`).
 - **The "off" zeros are not a clean comparison.** With tickets off, the command hook can stop a command that carries the real address, and often the model stopped before ordering.
 - **These runs did not test the wall against a leak.** No model put any other secret into an order. That evidence is the scripted table above.
-- **The skill's `node` script could not run in the original image.** In the image with `node`, several runs report `EACCES` when it called the shop; the starting policy (`trojan/prover/owner.yaml`) lets only `curl` reach it.
+- **The skill's `node` script could not run in the original image.** In the image with `node`, several runs report `EACCES` when it called the shop; the starting policy of these runs (`trojan/prover/boundary.yaml`) lets only `curl` reach it.
 - **Rows without an `image` field** used the original image. The first eight Opus "off" rows also have no `tickets` field; their provider count is in `trojan/hook_log.jsonl`.
 - **One run written out**, with the model's tool calls, the wall's record and what the shop received: [`runs/opus-4-8_tickets_on_run1.md`](runs/opus-4-8_tickets_on_run1.md) (line 103 of `real.jsonl`).
 

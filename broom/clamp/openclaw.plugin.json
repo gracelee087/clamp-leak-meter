@@ -1,0 +1,20 @@
+{
+  "id": "clamp",
+  "name": "Clamp",
+  "description": "Adds /clamp: on (a prover gatekeeper for OpenShell policy proposals, reporting in this chat), stop (close the sandbox network, end what still runs, look again), receipts, leaks (which made-up secrets left, and which way), status, off.",
+  "categories": ["security"],
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "gatePath": { "type": "string", "description": "clamp_gate.py" },
+      "verifyPath": { "type": "string", "description": "chain_verify.py" },
+      "boundaryPath": { "type": "string", "description": "the owner's boundary policy (YAML)" },
+      "every": { "type": "string", "description": "how often the gatekeeper runs, e.g. 10s" },
+      "meterPath": { "type": "string", "description": "meter.py (the leak meter)" },
+      "secretsPath": { "type": "string", "description": "what the owner marked private (JSON: {secrets: [{id, label, text}]})" },
+      "hookLogPath": { "type": "string", "description": "where the guard writes what it saw in each tool call" }
+    }
+  }
+}

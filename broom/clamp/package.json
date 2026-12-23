@@ -1,0 +1,11 @@
+{
+  "name": "clamp",
+  "version": "0.1.0",
+  "description": "Stop means stop, no means no: a checked stop button and a prover gatekeeper for OpenClaw + OpenShell.",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.12.15" },
+    "build": { "openclawVersion": "2026.12.15" }
+  }
+}

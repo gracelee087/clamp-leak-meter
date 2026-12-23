@@ -1,0 +1,21 @@
+// SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+//
+// From NVIDIA OpenShell (github.com/ai-openshell/openshell, proto/extension.proto), comments removed.
+
+syntax = "proto3";
+
+package openshell.extension.v1;
+
+message ProtocolVersion {
+  uint32 major = 1;
+  uint32 minor = 2;
+}
+
+message PeerMetadata {
+  ProtocolVersion protocol_version = 1;
+  string implementation_name = 2;
+  string implementation_version = 3;
+  repeated string supported_capabilities = 4;
+  repeated string required_capabilities = 5;
+}

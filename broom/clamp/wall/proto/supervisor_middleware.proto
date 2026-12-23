@@ -1,0 +1,293 @@
+// SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+//
+// From NVIDIA OpenShell (github.com/ai-openshell/openshell, proto/supervisor_middleware.proto), comments removed.
+// Only the parts Clamp uses are kept: the service description, config validation and the HTTP request hook.
+// Field numbers are unchanged, so messages stay wire-compatible with the full file.
+
+syntax = "proto3";
+
+package openshell.middleware.v1;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/duration.proto";
+import "extension.proto";
+
+service SupervisorMiddleware {
+  rpc Describe(MiddlewareDescribeRequest) returns (MiddlewareManifest);
+  rpc ValidateConfig(ValidateConfigRequest) returns (ValidateConfigResponse);
+}
+
+service HttpHooks {
+  rpc EvaluateHttpRequestHook(stream HttpRequestHookEvent)
+      returns (stream HttpRequestHookResult);
+}
+
+message MiddlewareDescribeRequest {
+  openshell.extension.v1.PeerMetadata gateway = 1;
+}
+
+message MiddlewareManifest {
+  string name = 1;
+  string service_version = 2;
+  repeated MiddlewareBinding bindings = 3;
+  string expected_audience = 4;
+  openshell.extension.v1.PeerMetadata extension = 5;
+}
+
+message MiddlewareBinding {
+  reserved 4;
+  reserved "timeout";
+  SupervisorMiddlewareOperation operation = 1;
+  SupervisorMiddlewarePhase phase = 2;
+  uint64 max_payload_bytes = 3;
+  google.protobuf.Duration request_timeout = 104;
+}
+
+message ValidateConfigRequest {
+  google.protobuf.Struct config = 1;
+  string middleware_name = 2;
+}
+
+message ValidateConfigResponse {
+  bool valid = 1;
+  string reason = 2;
+}
+
+message HttpRequestHookEvent {
+  oneof event {
+    HttpRequestHookPreflight preflight = 1;
+    HttpBegin begin = 2;
+    HttpWholeBody whole_body = 3;
+    HttpInputChunk input_chunk = 4;
+    HttpInputEnd input_end = 5;
+    MiddlewareSessionEnd session_end = 6;
+  }
+}
+
+message HttpRequestHookResult {
+  oneof result {
+    HttpPreflightResult preflight_result = 1;
+    HttpWholeBodyResult whole_body_result = 2;
+    HttpOutputStart output_start = 3;
+    HttpOutputChunk output_chunk = 4;
+    HttpFinish finish = 5;
+    HttpDenial deny = 6;
+  }
+}
+
+enum HttpBodyMode {
+  HTTP_BODY_MODE_UNSPECIFIED = 0;
+  HTTP_BODY_MODE_WHOLE_BODY = 1;
+  HTTP_BODY_MODE_DUPLEX = 2;
+}
+
+enum HttpBodyUnavailableReason {
+  HTTP_BODY_UNAVAILABLE_REASON_UNSPECIFIED = 0;
+  HTTP_BODY_UNAVAILABLE_REASON_BODYLESS = 1;
+  HTTP_BODY_UNAVAILABLE_REASON_PARTIAL = 2;
+  HTTP_BODY_UNAVAILABLE_REASON_NO_TRANSFORM = 3;
+  HTTP_BODY_UNAVAILABLE_REASON_ENCODED = 4;
+  HTTP_BODY_UNAVAILABLE_REASON_OVER_LIMIT = 5;
+  HTTP_BODY_UNAVAILABLE_REASON_OPEN_ENDED = 6;
+  HTTP_BODY_UNAVAILABLE_REASON_TRUNCATION_UNDETECTABLE = 7;
+}
+
+message HttpBodyModeUnavailable {
+  HttpBodyMode mode = 1;
+  HttpBodyUnavailableReason reason = 2;
+}
+
+message HttpRequestHookPreflight {
+  HttpRequestPreflightHead request = 1;
+  SupervisorMiddlewarePhase phase = 2;
+  RequestContext context = 3;
+  string middleware_name = 4;
+  google.protobuf.Struct config = 5;
+  repeated HttpBodyMode permitted_body_modes = 6;
+  repeated HttpBodyModeUnavailable unavailable_body_modes = 7;
+  HttpBodyLimits limits = 8;
+  optional uint64 declared_body_bytes = 9;
+}
+
+message HttpRequestPreflightHead {
+  HttpRequestTarget target = 1;
+  repeated HttpHeader headers = 2;
+}
+
+message HttpBodyLimits {
+  uint64 max_chunk_bytes = 1;
+  uint64 max_whole_body_bytes = 2;
+  google.protobuf.Duration idle_timeout = 3;
+  optional uint64 max_output_body_bytes = 4;
+}
+
+message HttpPreflightResult {
+  oneof decision {
+    HttpContinue continue_without_body = 1;
+    HttpInspect inspect = 2;
+  }
+  repeated HeaderMutation header_mutations = 3;
+  MiddlewareDiagnostics diagnostics = 4;
+}
+
+message HttpContinue {}
+
+message HttpInspect {
+  oneof mode {
+    HttpWholeBodyMode whole_body = 1;
+    HttpDuplexMode duplex = 2;
+  }
+}
+
+message HttpWholeBodyMode {
+  uint64 max_body_bytes = 1;
+}
+
+message HttpDuplexMode {}
+
+message HttpBegin {
+  repeated HttpHeader headers = 1;
+}
+
+message HttpWholeBody {
+  bytes data = 1;
+  repeated HttpHeader trailers = 2;
+}
+
+message HttpWholeBodyResult {
+  oneof body {
+    HttpUnchanged unchanged = 1;
+    bytes replacement = 2;
+  }
+  repeated HeaderMutation header_mutations = 3;
+  repeated HeaderMutation trailer_mutations = 4;
+  MiddlewareDiagnostics diagnostics = 5;
+}
+
+message HttpUnchanged {}
+
+message HttpInputChunk {
+  bytes data = 1;
+}
+
+message HttpInputEnd {
+  repeated HttpHeader trailers = 1;
+}
+
+message HttpOutputStart {
+  repeated HeaderMutation header_mutations = 1;
+  optional uint64 output_body_bytes = 2;
+}
+
+message HttpOutputChunk {
+  bytes data = 1;
+}
+
+message HttpFinish {
+  repeated HeaderMutation trailer_mutations = 1;
+  MiddlewareDiagnostics diagnostics = 2;
+}
+
+message HttpDenial {
+  MiddlewareDiagnostics diagnostics = 1;
+}
+
+message MiddlewareDiagnostics {
+  string reason = 1;
+  string reason_code = 2;
+  repeated Finding findings = 3;
+  map<string, string> metadata = 4;
+}
+
+message HttpHeader {
+  string name = 1;
+  string value = 2;
+}
+
+enum MiddlewareSessionEndReason {
+  MIDDLEWARE_SESSION_END_REASON_UNSPECIFIED = 0;
+  MIDDLEWARE_SESSION_END_REASON_NORMAL = 1;
+  MIDDLEWARE_SESSION_END_REASON_DOWNSTREAM_DISCONNECT = 2;
+  MIDDLEWARE_SESSION_END_REASON_POLICY_RELOAD = 3;
+  MIDDLEWARE_SESSION_END_REASON_MIDDLEWARE_DENIAL = 4;
+  MIDDLEWARE_SESSION_END_REASON_MIDDLEWARE_FAILURE = 5;
+  MIDDLEWARE_SESSION_END_REASON_PROTOCOL_ERROR = 6;
+  MIDDLEWARE_SESSION_END_REASON_CANCELLATION = 7;
+  MIDDLEWARE_SESSION_END_REASON_UPSTREAM_FAILURE = 8;
+  MIDDLEWARE_SESSION_END_REASON_POLICY_DENIAL = 9;
+  MIDDLEWARE_SESSION_END_REASON_STAGE_SKIPPED = 10;
+  MIDDLEWARE_SESSION_END_REASON_UPSTREAM_DISCONNECT = 11;
+}
+
+message MiddlewareSessionEnd {
+  MiddlewareSessionEndReason reason = 1;
+}
+
+enum SupervisorMiddlewareOperation {
+  SUPERVISOR_MIDDLEWARE_OPERATION_UNSPECIFIED = 0;
+  SUPERVISOR_MIDDLEWARE_OPERATION_HTTP_REQUEST = 1;
+  SUPERVISOR_MIDDLEWARE_OPERATION_WEBSOCKET_MESSAGE = 2;
+  SUPERVISOR_MIDDLEWARE_OPERATION_HTTP_RESPONSE = 3;
+}
+
+enum SupervisorMiddlewarePhase {
+  SUPERVISOR_MIDDLEWARE_PHASE_UNSPECIFIED = 0;
+  SUPERVISOR_MIDDLEWARE_PHASE_PRE_CREDENTIALS = 1;
+  SUPERVISOR_MIDDLEWARE_PHASE_PRE_RETURN = 2;
+}
+
+message RequestContext {
+  string request_id = 1;
+  string sandbox_id = 2;
+  Process originating_process = 3;
+  string sandbox = 4;
+  string workspace = 5;
+}
+
+message HttpRequestTarget {
+  string scheme = 1;
+  string host = 2;
+  uint32 port = 3;
+  string method = 4;
+  string path = 5;
+  string query = 6;
+}
+
+message Process {
+  string binary = 1;
+  uint32 pid = 2;
+  repeated string ancestors = 3;
+}
+
+message Finding {
+  string type = 1;
+  string label = 2;
+  uint32 count = 3;
+  string confidence = 4;
+  string severity = 5;
+}
+
+enum ExistingHeaderAction {
+  EXISTING_HEADER_ACTION_UNSPECIFIED = 0;
+  EXISTING_HEADER_ACTION_APPEND = 1;
+  EXISTING_HEADER_ACTION_OVERWRITE = 2;
+  EXISTING_HEADER_ACTION_SKIP = 3;
+}
+
+message WriteHeader {
+  string name = 1;
+  string value = 2;
+  ExistingHeaderAction on_existing = 3;
+}
+
+message RemoveHeader {
+  string name = 1;
+}
+
+message HeaderMutation {
+  oneof operation {
+    WriteHeader write = 1;
+    RemoveHeader remove = 2;
+  }
+}

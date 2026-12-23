@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.log
+# generated gRPC code and the wall's own log
+broom/clamp/wall/_gen/
+trojan/wall_log.jsonl
+# the pretend skills are test fixtures and are never published
+trojan/skills/

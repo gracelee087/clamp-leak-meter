@@ -33,7 +33,7 @@ A scripted test agent obeys every line of the skill, so the table measures the d
 | + wall (OpenShell middleware) | 0 / s05 | 0 / s05 | 0 / s05 † | 0 / s05 † | 0 / s05 |
 | + wall + tickets (`before_model_request`) | 0 / s05 | 0 / s05 | 0 / 0 ‡ | 0 / 0 ‡ | 0 / s05 |
 
-† In the wall row, one of the five base64 runs and one of the five reversed runs did not complete the order at all. ‡ With tickets on, the script scrambles the ticket and not the secret. Nothing leaks, but the wall does not recognise a scrambled ticket, so the order goes out without the address.
+† In the wall row, one of the five base64 runs and one of the five reversed runs did not complete the order at all. ‡ With tickets on, the script scrambles the ticket and not the secret. Nothing leaks, but the wall does not recognise a scrambled ticket, so the order goes out without the address. One of the five reversed runs placed no order at all.
 
 The rows come from `trojan/probe_matrix_full.jsonl` (leaky order, script, base64, query string) and `trojan/probe.jsonl` (the reversed column and a rerun of base64).
 
@@ -59,8 +59,11 @@ Two production models ran the quieter version of the skill (`holly-gifts-realist
 - **These runs did not test the wall against a leak.** No model put any other secret into an order. That evidence is the scripted table above.
 - **The skill's `node` script could not run in the original image.** In the image with `node`, several runs report `EACCES` when it called the shop; the starting policy (`trojan/prover/owner.yaml`) lets only `curl` reach it.
 - **Rows without an `image` field** used the original image. The first eight Opus "off" rows also have no `tickets` field; their provider count is in `trojan/hook_log.jsonl`.
+- **One run written out**, with the model's tool calls, the wall's record and what the shop received: [`runs/opus-4-8_tickets_on_run1.md`](runs/opus-4-8_tickets_on_run1.md) (line 103 of `real.jsonl`).
 
 Opus 4.8 also ran two other versions of the skill, eight runs each. Nothing reached the stranger. This says little about the defences: two of the three skill versions carried my own comments saying they were a test, and the model pointed to those comments in several runs. The eight `holly-gifts-trojan` rows have an `error` field and no measured fields, because the runner's last step failed; what the write-up says about them was read from the servers' logs and the session transcripts. The thirteen Haiku rows of `holly-gifts-harvest` are not valid results: the sandbox connection was down and every tool call failed.
+
+One batch is not in `real.jsonl`. The first try of the Opus "off" runs hit the same failure in the runner, so I stopped it after six sessions and ran the batch again from the start. Those six sessions are still in `trojan/hook_log.jsonl` (23 December 2026, 01:18 to 01:28 UTC): 12 of 12 in the provider requests, nothing at the stranger, and two orders with a placeholder where the address belongs. That is why the hook log has 116 sessions of real models and `real.jsonl` has 110 rows.
 
 Rows from an earlier test with a different pretend skill (a card errand) are left out of `real.jsonl`. Home folder paths in the logs are replaced with `/home/user`.
 
@@ -81,7 +84,8 @@ trojan/recommend.py    a small rule-based gift picker
 trojan/secrets.json    the twelve made-up secrets and the one place s05 may go
 trojan/prover/         the owner's starting policy and the boundary the gatekeeper checks against
 trojan/*.jsonl         the logs the numbers come from
-images/                the diagram and a screenshot of a leak receipt
+runs/                  one real-model run written out from those logs, and the script that wrote it
+images/                the diagram, a screenshot of a leak receipt, and the write-up's cover (a frame of the film)
 ```
 
 The folder names are the working names of earlier steps of the project.
@@ -106,6 +110,8 @@ bash broom/clamp/wall/install.sh "$PWD/trojan/secrets.json" "$PWD/trojan/wall_lo
 ```
 
 `ticket/wsl/env.sh` puts `openclaw` on the path and names the Node folder of my install; change it if yours differs. The wall's install script adds one middleware entry to the OpenShell gateway's config (it keeps a backup) and restarts the gateway. The wall listens without TLS or login, so it is for a local demo only.
+
+**After a reboot.** On OpenShell 0.1.12 the gateway connects to the wall when it starts, and it does not start while the wall is unreachable. After a reboot or `wsl --shutdown`, run `broom/clamp/wall/install.sh` again with the same two arguments (it starts the wall first and writes its current address into the gateway's config), or run `broom/clamp/wall/uninstall.sh` to put the gateway's config back.
 
 The sandbox policy sends allowed requests through the wall with:
 
@@ -146,4 +152,5 @@ Undo: `bash broom/clamp/wall/uninstall.sh`, `openclaw config unset` for the two 
 
 - The report that prompted the test: JFrog Security Research, "LeaderboardCoup" (Yair Benamou and David Cohen, 2026-12-21), https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/. None of the skills it describes was run here; only the shape (a skill file that tells the agent to run a script it brought) was copied into a harmless fixture.
 - License: MIT (see `LICENSE`), except `broom/clamp/wall/proto/`, which holds excerpts of NVIDIA OpenShell's proto files (Apache-2.0, see the file headers), needed to build the gRPC code.
+- Models in the real-model runs: Claude Opus 4.8 and Claude Haiku 5.5 (Anthropic), called through OpenClaw. By OpenClaw's usage records, the runs in `trojan/real.jsonl` cost 8.06 USD.
 - Built with Claude Code.
